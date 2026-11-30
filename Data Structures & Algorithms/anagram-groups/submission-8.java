@@ -1,0 +1,38 @@
+class Solution {
+
+    public String sort(String s){
+
+        // char[] c = s.toCharArray();
+        int  integer[] = new int[26];
+        
+        for(int i=0;i<s.length();i++){
+            int normalized = s.charAt(i) - 'a';
+            integer[normalized]+=1;
+        }
+        return Arrays.toString(integer);
+    }
+
+    public List<List<String>> groupAnagrams(String[] strs) {
+        List<List<String>> ans = new ArrayList();
+        Map<String,List<String>>map = new HashMap();
+
+        for(int i=0; i<strs.length;i++){
+            String sorted = sort(strs[i]);
+            
+            if(map.containsKey(sorted)){
+                map.get(sorted).add(strs[i]);
+            }
+            else{
+                List<String> sub =new ArrayList<>();
+                sub.add(strs[i]);
+                map.put(sorted,sub);
+            }
+        }
+
+        for(List<String> s:map.values()){
+            ans.add(s);
+        }
+
+        return ans;
+    }
+}
